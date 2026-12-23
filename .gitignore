@@ -1,0 +1,4 @@
+node_modules/
+.env
+.atlas-credentials.env
+atlas-credentials.env
