@@ -8,11 +8,14 @@ const rateLimit = require('express-rate-limit');
 const { MongoClient, ObjectId } = require('mongodb');
 const cle = require('./cle');
 const { trouver, preparer } = require('./comptes');
+const { recevoirPulse } = require('./achats');
 
 function creerApp(users, secret) {
   const app = express();
   const prod = process.env.NODE_ENV === 'production';
   if (prod) app.set('trust proxy', 1);
+  // Avant express.json : la signature porte sur le corps brut
+  app.post('/webhooks/chariow', express.raw({ type: '*/*', limit: '200kb' }), recevoirPulse(users));
   app.use(express.json({ limit: '5mb' }), cookieParser());
   app.use(express.static(path.join(__dirname, 'public')));
 

@@ -14,6 +14,7 @@ async function trouver(users, nom) {
 async function preparer(users) {
   await users.dropIndex('cle_1').catch(() => {});
   await users.createIndex({ cle: 1 }, { unique: true, sparse: true, name: 'cle_unique' });
+  await users.createIndex({ email: 1 }, { unique: true, sparse: true });
 }
 
 module.exports = { trouver, preparer };
