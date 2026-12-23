@@ -56,9 +56,37 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.im{aspect-ratio:4/3;border-radius:14px;background:var(--line) center/cover;display:grid;place-items:center;cursor:pointer;color:var(--mut);font-size:13px;text-align:center}
 .rd{width:100%;max-width:340px;display:block;margin:0 auto}.rd text{fill:var(--mut);font-size:11px;text-anchor:middle}
 p.t{margin:.7em 0}
-.md{position:fixed;inset:0;z-index:10;background:rgba(31,61,51,.6);display:grid;place-items:center;padding:20px;overflow:auto}.md form{background:#fbf1d3;border-radius:22px;padding:20px;width:100%;max-width:360px}.md[hidden]{display:none}#w[hidden]{display:none}.err{min-height:1.5em;margin:6px 0}#etat{position:fixed;right:10px;bottom:10px;z-index:8;background:#fff;border-radius:99px;padding:4px 14px;font-size:13px}#etat:empty{display:none}
-@media print{#w,#etat,.md,.bk,.btn,.ch{display:none!important}body::before{display:none}}
+@media print{#w,.bk,.btn,.ch{display:none!important}body::before{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;transition-duration:.01s!important}}
+body{background:radial-gradient(120% 70% at 15% 0%,#f9f5e1,transparent),radial-gradient(90% 60% at 100% 35%,#dfe9d6,transparent),linear-gradient(#f1efd9,#c9ddd0);background-attachment:fixed}
+h2{font-style:italic;font-weight:500;font-size:38px}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}.js #v>.rv{animation:none}
+.c{box-shadow:0 10px 34px rgba(31,61,51,.08);border-radius:26px;background:rgba(255,255,255,.74)}
+#app{padding-bottom:110px}
+.hx{padding:4px 2px}.dt{font:italic 500 clamp(40px,11vw,58px)/1.05 "Cormorant Garamond",Georgia,serif;margin:2px 0;color:var(--gr)}
+.mq{overflow:hidden;white-space:nowrap;margin:12px -14px;padding:10px 0;border-block:1px solid var(--line);font:italic 500 21px "Cormorant Garamond",Georgia,serif;color:var(--gr)}
+.mq div{display:inline-block;animation:mq 40s linear infinite}.mq span{margin:0 16px}.mq span::after{content:"✦";margin-left:32px;color:var(--gold);font-style:normal}@keyframes mq{to{transform:translateX(-50%)}}
+.wd{border-radius:28px;padding:28px 22px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(214,162,30,.2));border:1px solid var(--line);cursor:pointer;text-align:center;box-shadow:0 14px 40px rgba(31,61,51,.1)}
+.wd small,.lt small{letter-spacing:.25em;font-size:11px;color:var(--mut)}
+.wd .w{font:italic 600 clamp(54px,17vw,84px)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--gr);margin:6px 0}
+.wd p,.lt p{font:italic 500 19px/1.45 "Cormorant Garamond",Georgia,serif;margin:6px 0 0}
+.kps,.vr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -14px;padding:6px 14px 14px;scrollbar-width:none}.kps::-webkit-scrollbar,.vr::-webkit-scrollbar{display:none}
+.kp{flex:none;width:138px;scroll-snap-align:start;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:22px;padding:16px}.kp b{display:block;font:600 46px/1 "Cormorant Garamond",Georgia,serif;color:var(--gr)}.kp span{font-size:13px;color:var(--mut);line-height:1.3;display:block;margin-top:4px}
+.vc{flex:none;width:150px;height:205px;border-radius:22px;scroll-snap-align:start;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.4);transition:transform .3s}.vc:hover{transform:translateY(-5px)}.vc small{letter-spacing:.15em;text-transform:uppercase;font-size:10px}.vc p{font:italic 500 18px/1.2 "Cormorant Garamond",Georgia,serif;margin:4px 0 0}
+.vh{display:flex;justify-content:space-between;align-items:baseline}.vh a{color:var(--gr);cursor:pointer;font-size:14px;font-weight:500}
+.bc{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:10px}.bc1{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bc1 i{display:block;width:100%;min-height:4px;border-radius:7px 7px 3px 3px;background:linear-gradient(var(--sage),var(--gr));transform-origin:bottom;animation:up 1.1s both cubic-bezier(.2,.8,.2,1)}.bc1.on i{background:linear-gradient(#f7d765,var(--gold))}.bc1 em{font-size:11px;color:var(--mut);font-style:normal}@keyframes up{from{transform:scaleY(0)}}
+.rdp{animation:gw 1.3s cubic-bezier(.2,.8,.2,1) both;transform-origin:150px 150px}@keyframes gw{from{transform:scale(.05);opacity:0}}
+.br{margin:12px 0}.br .tr{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.br i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--sage),var(--gold));transform-origin:left;animation:rx 1.2s both cubic-bezier(.2,.8,.2,1)}@keyframes rx{from{transform:scaleX(0)}}
+.mr{flex:none;width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}.mr::after{content:"";width:25px;height:25px;border-radius:50%;background:#fbf9ee}
+.gl{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.gl b{font-weight:500}.gl small{display:block;color:var(--mut);font-size:12px}
+.hd{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.hd span{flex:1}.hd .dts{display:flex;gap:5px}.hd button{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--sage);background:none;cursor:pointer;padding:0;transition:background .3s}.hd button.on{background:var(--gold);border-color:var(--gold)}.hd small{color:var(--mut);font-size:12px;min-width:78px;text-align:right}
+.lt{background:rgba(255,255,255,.74);border:1px solid var(--line);border-radius:26px;padding:22px;cursor:pointer;margin:14px 0;box-shadow:0 10px 34px rgba(31,61,51,.08)}
+.bn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;padding:6px;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:99px;width:min(94vw,520px);box-shadow:0 8px 30px rgba(31,61,51,.18);z-index:8}
+.bn button{flex:1;border:0;background:none;border-radius:99px;padding:10px 2px;font-size:12px;color:var(--mut);cursor:pointer;transition:background .3s,color .3s}.bn button.on{background:var(--gold);color:#1f3d33;font-weight:500}
+@media print{.bn{display:none!important}}
+.md{position:fixed;inset:0;z-index:10;background:rgba(31,61,51,.6);display:grid;place-items:center;padding:20px;overflow:auto}.md form{background:#fbf1d3;border-radius:22px;padding:20px;width:100%;max-width:360px}.md[hidden],#w[hidden]{display:none}.err{min-height:1.5em;margin:6px 0}#etat{position:fixed;right:10px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:8;background:#fff;border-radius:99px;padding:4px 14px;font-size:13px}#etat:empty{display:none}
+#bn{display:none}body.connecte #bn{display:flex}
 </style>
 </head>
 <body>
@@ -68,12 +96,14 @@ p.t{margin:.7em 0}
 <p class="q0">« Parce qu’une vision qui n’est pas écrite n’est qu’une hallucination. » Juliana ONDO</p>
 <p class="m" style="color:#f3e3a6;opacity:.8">Bilan de fin d’année · Planification des 90 premiers jours · Suivi sur 12 mois</p>
 <form id="cx" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%">
-<input type="text" id="nm" placeholder="Ton nom" aria-label="Ton nom" autocomplete="username" required>
+<input type="text" id="nm" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="username" required>
 <input type="password" id="mp" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="current-password" required>
 <button class="btn" id="go">Se connecter</button>
 <p class="err" id="ce" role="alert"></p>
 </form>
 </div>
+<main id="app"><div class="sc" style="font-size:26px;color:var(--gr)" id="hi"></div><div id="v"></div></main>
+<nav class="bn" id="bn"></nav>
 <div id="etat" role="status"></div>
 <div class="md" id="md" hidden><form id="fp">
 <h3>Changer mon mot de passe</h3>
@@ -83,14 +113,13 @@ p.t{margin:.7em 0}
 <p class="err" id="pe2" role="alert"></p>
 <button class="btn">Enregistrer</button> <button type="button" class="btn bt2" data-a="fermer">Fermer</button>
 </form></div>
-<main id="app"><div class="sc" style="font-size:26px;color:var(--gr)" id="hi"></div><div id="v"></div></main>
 <script>
+document.documentElement.classList.add('js');
 let S={},USER=null,modif=0,sauve=0,minuterie,envoi=false;
 const etat=t=>{document.getElementById('etat').textContent=t};
 const api=async(url,method='GET',corps)=>{const r=await fetch(url,{method,headers:corps?{'Content-Type':'application/json'}:{},body:corps?JSON.stringify(corps):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.erreur||'Erreur du serveur.'),{status:r.status});return d};
 const sv=()=>{if(!USER)return;modif++;etat('Enregistrement…');clearTimeout(minuterie);minuterie=setTimeout(envoyer,800)};
-async function envoyer(){if(envoi||!USER||modif===sauve)return;envoi=true;const v=modif;
-let reessayer=true;
+async function envoyer(){if(envoi||!USER||modif===sauve)return;envoi=true;const v=modif;let reessayer=true;
 try{await api('/api/donnees','PUT',{nom:USER,donnees:S});sauve=v;etat(modif===v?'':'Enregistrement…')}
 catch(x){if(x.status===401){reessayer=false;etat('Non enregistré : reconnecte-toi');ecranConnexion('Session expirée, reconnecte-toi.')}else if(x.status===413){reessayer=v!==modif;etat(x.message)}else etat('Non enregistré, nouvel essai…')}
 envoi=false;if(modif!==sauve&&reessayer){clearTimeout(minuterie);minuterie=setTimeout(envoyer,3000)}}
@@ -102,22 +131,14 @@ const sauvegardeValide=d=>d&&typeof d==='object'&&!Array.isArray(d)&&Object.entr
 const simple=v===null||['string','number','boolean'].includes(typeof v);
 if(/^im[0-7]$/.test(k))return v===''||v===null||imageValide(v);
 return simple||Array.isArray(v)&&v.every(x=>x===null||['string','number','boolean'].includes(typeof x))});
-const D=['Foi','Travail et projets','Finances','Santé','Relations et famille','Vie intérieure et émotionnelle (caractères, personnalité)','Développement personnel (formation et apprentissage)','Détente et loisirs'];
-const L=['Foi','Travail','Finances','Santé','Relations','Intérieur','Développ.','Détente'];
-const MO=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-const JR=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-const ST=['À faire','En cours','Terminé','En retard'];
-const TQ=['Quel est mon objectif ?','Pourquoi est-ce important pour moi ?','Qu’est-ce que cela me demande ? (temps, compétences, ressources, budget)','Que dois-je apprendre ou faire en premier ?','Quels obstacles puis-je prévoir et comment les surmonter ?','Comment saurai-je que j’ai atteint cet objectif ?'];
-const BQ=['Qu’est-ce que j’ai accompli ce mois-ci, même les petites choses ?','Qu’est-ce qui a bien fonctionné, et pourquoi ?','Qu’est-ce qui n’a pas fonctionné, et pourquoi ?','Qu’est-ce que ce mois m’a appris sur moi ?','Qu’est-ce que j’ajuste le mois prochain ?','De quoi suis-je fière ?'];
-let R=(location.hash||'#home').slice(1),mo=new Date().getMonth(),yr=+S.yr||2027;
-$('#pe').innerHTML=[...Array(8)].map((_,i)=>`<ellipse class="pt" style="--a:${i*45}deg;--i:${i}" cx="100" cy="56" rx="24" ry="40" fill="url(#g)" stroke="#b8860b" stroke-opacity=".35"/>`).join('');
-function ecranConnexion(msg){const w=$('#w');w.hidden=false;w.classList.remove('out');$('#ce').textContent=msg||''}
-function entrer(d){const reprise=USER===d.nom&&modif!==sauve;
-if(!reprise){USER=d.nom;S=d.donnees;modif=sauve=0;S.name=d.nom;yr=+S.yr||2027;etat('');
+function ecranConnexion(msg){const w=$('#w');w.hidden=false;w.classList.remove('out');document.body.classList.remove('connecte');$('#ce').textContent=msg||''}
+function entrer(d){
+if(USER===d.nom&&modif!==sauve){envoyer();return}
+USER=d.nom;S=d.donnees&&typeof d.donnees==='object'&&!Array.isArray(d.donnees)?d.donnees:{};modif=sauve=0;S.name=d.nom;yr=+S.yr||2027;etat('');document.body.classList.add('connecte');
 let ancien;try{ancien=JSON.parse(localStorage.getItem('chz2'))}catch(x){}
-if(sauvegardeValide(ancien)&&!Object.keys(d.donnees).some(k=>k!=='name')&&confirm('Des données de planner existent sur cet appareil. Sont-elles à toi ? OK pour les copier dans ton compte.')){S=ancien;S.name=d.nom;yr=+S.yr||2027;sv();try{localStorage.removeItem('chz2')}catch(x){}}}
-else envoyer();
-$('#mp').value='';$('#w').classList.add('out');setTimeout(()=>{if($('#w').classList.contains('out'))$('#w').hidden=true},800);render()}
+if(sauvegardeValide(ancien)&&!Object.keys(S).some(k=>k!=='name')&&confirm('Des données de planner existent sur cet appareil. Sont-elles à toi ? OK pour les copier dans ton compte.')){S=ancien;S.name=d.nom;yr=+S.yr||2027;sv()}
+$('#mp').value='';$('#w').classList.add('out');setTimeout(()=>{if($('#w').classList.contains('out'))$('#w').hidden=true},800);render()
+}
 $('#cx').onsubmit=async ev=>{ev.preventDefault();$('#go').disabled=true;$('#ce').textContent='';
 try{entrer(await api('/api/connexion','POST',{nom:$('#nm').value,motDePasse:$('#mp').value}))}
 catch(x){$('#ce').textContent=x.status?x.message:'Serveur injoignable.'}
@@ -129,7 +150,18 @@ catch(x){m.textContent=x.status?x.message:'Serveur injoignable.'}};
 async function deconnecter(){clearTimeout(minuterie);await envoyer();
 if(modif!==sauve&&!confirm('Certaines modifications ne sont pas enregistrées. Se déconnecter quand même ?'))return;
 try{await api('/api/deconnexion','POST')}catch(x){alert('Déconnexion impossible : serveur injoignable.');return}
-sauve=modif;location.hash='';location.reload()}
+USER=null;S={};modif=sauve=0;document.body.classList.remove('connecte');$('#md').hidden=true;location.hash='';ecranConnexion('');render()}
+const D=['Foi','Travail et projets','Finances','Santé','Relations et famille','Vie intérieure et émotionnelle (caractères, personnalité)','Développement personnel (formation et apprentissage)','Détente et loisirs'];
+const L=['Foi','Travail','Finances','Santé','Relations','Intérieur','Développ.','Détente'];
+const MO=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const JR=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const ST=['À faire','En cours','Terminé','En retard'];
+const TQ=['Quel est mon objectif ?','Pourquoi est-ce important pour moi ?','Qu’est-ce que cela me demande ? (temps, compétences, ressources, budget)','Que dois-je apprendre ou faire en premier ?','Quels obstacles puis-je prévoir et comment les surmonter ?','Comment saurai-je que j’ai atteint cet objectif ?'];
+const BQ=['Qu’est-ce que j’ai accompli ce mois-ci, même les petites choses ?','Qu’est-ce qui a bien fonctionné, et pourquoi ?','Qu’est-ce qui n’a pas fonctionné, et pourquoi ?','Qu’est-ce que ce mois m’a appris sur moi ?','Qu’est-ce que j’ajuste le mois prochain ?','De quoi suis-je fière ?'];
+let R=(location.hash||'#home').slice(1),mo=new Date().getMonth(),yr=+S.yr||2027;
+$('#pe').innerHTML=[...Array(8)].map((_,i)=>`<ellipse class="pt" style="--a:${i*45}deg;--i:${i}" cx="100" cy="56" rx="24" ry="40" fill="url(#g)" stroke="#b8860b" stroke-opacity=".35"/>`).join('');
+$('#nm').value=S.name||'';
+$('#go').onclick=()=>{S.name=$('#nm').value.trim();sv();$('#w').classList.add('out');setTimeout(()=>$('#w').hidden=true,800);go('home')};
 const f=(k,q,r=3,ph='')=>`${q?`<label class="ql">${q}</label>`:''}<textarea rows="${r}" data-k="${k}" placeholder="${ph}">${e(S[k])}</textarea>`;
 const qs=(p,a,r)=>a.map((q,i)=>f(p+i,(i+1)+'.  '+q,r)).join('');
 const ck=k=>`<button class="ck ${S[k]?'on':''}" data-a="ck" data-k="${k}" aria-label="Fait"></button>`;
@@ -151,9 +183,9 @@ ${lvl('Sur 6 mois','Les 6 premiers mois, mois par mois',6,j=>'Mois '+(j+1),'c6'+
 ${lvl('Sur 3 mois','Mon premier trimestre',3,j=>'Mois '+(j+1),'c3'+b,'var(--gold)')}<div class="ar">▼ Je le divise sur 1 mois</div>
 ${lvl('Sur 1 mois','Mon premier mois, semaine par semaine',5,j=>'Semaine '+(j+1),'c1'+b,'#c98a1b')}</div>`;
 const P={
-home(){const c=(r,t)=>`<button class="cd" data-a="go" data-r="${r}"><b>${t}</b></button>`;
-return `<h2>Sommaire</h2><p class="m">Navigue dans ton planner. Tout s’enregistre tout seul dans ton compte.</p>
-<div class="c"><h3>Mon compte</h3><p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn bt2" data-a="mdp">Changer mon mot de passe</button><button class="btn bt2" data-a="dec">Se déconnecter</button></p></div>
+menu(){const c=(r,t)=>`<button class="cd" data-a="go" data-r="${r}"><b>${t}</b></button>`;
+return `<h2>Sommaire</h2><p class="m">Navigue dans ton planner. Tout s’enregistre automatiquement dans ton compte.</p>
+<div class="c"><h3>Mon compte</h3><p class="m">Connecté·e en tant que ${e(USER)}</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn bt2" data-a="mdp">Changer mon mot de passe</button><button class="btn bt2" data-a="out">Se déconnecter</button></p></div>
 <div class="c"><h3>Pour commencer</h3><div class="gd" style="margin-top:10px">${c('avis','Avis de propriété intellectuelle')+c('bienvenue','Mot de bienvenue')+c('usage','Comment utiliser CHÂZÔN ?')+c('ou','Où j’en suis')+c('lettre','Ma lettre à moi-même')+c('eng','Mon engagement')}</div></div>
 <div class="c"><h3>Ma vision</h3><div class="gd" style="margin-top:10px">${c('routine','Ma routine de vie')+c('vision','Ma vision')+c('pourquoi','Mon pourquoi')+c('obj','Mes objectifs de l’année')+c('board','Mon vision board')+c('hab','Mon tracker d’habitudes')}</div></div>
 <div class="c"><h3>Mes domaines</h3><p class="m">Tracker, chronogramme, suivi hebdomadaire et bilans mensuels</p><div class="gd" style="margin-top:10px">${D.map((x,i)=>`<button class="cd" data-a="go" data-r="d${i}"><b>${x.split(' (')[0]}</b><div class="pg"><i style="width:${dp(i)*100}%"></i></div></button>`).join('')}</div></div>
@@ -167,7 +199,7 @@ s('2. Fais le bilan de tes domaines de vie',['Commence maintenant à remplir ta 
 s('3. Définis tes trois domaines prioritaires de l’année',['Parmi les huit domaines de ta vie, choisis les trois que tu souhaites particulièrement développer cette année.','Ces trois domaines constitueront tes priorités annuelles. Ils recevront une attention particulière dans ton organisation et dans la répartition de ton temps.','Pour chacun de ces domaines, définis trois objectifs. Parmi tes objectifs, identifie celui que tu souhaites poursuivre en premier.','Tu avanceras progressivement : lorsque tu auras atteint ton premier objectif, tu pourras passer au suivant, puis au troisième.','Tes objectifs peuvent avoir des échéances différentes : trois mois, quatre mois, six mois ou un an, selon leur nature et leur ampleur.'])+
 s('4. Organise tes objectifs et ton temps',['Une vision ne se réalise pas simplement parce qu’elle est écrite. Elle prend forme lorsque tu la transformes en actions concrètes et régulières.','Pour cela, décompose tes objectifs en étapes : objectifs de la période, objectifs trimestriels, objectifs mensuels, objectifs hebdomadaires, actions quotidiennes.','Ensuite, organise ton emploi du temps en réservant des plages horaires aux actions qui te permettront d’avancer.'])+
 s('Accorde ta priorité à :',['<b>1. Tes trois domaines prioritaires de l’année.</b> Ce sont les trois domaines que tu as choisi de développer particulièrement cette année. Ils constituent le cœur de ton plan d’action. Définis tes objectifs et réserve-leur des plages horaires régulières dans ton agenda.','<b>2. Les deux domaines qui méritent le plus ton attention.</b> À partir de ta roue de la vie, identifie les deux domaines dans lesquels tu ressens le plus grand besoin de progresser. Si ces domaines ne font pas déjà partie de tes trois domaines prioritaires, consacre-leur les plages horaires restantes, après avoir organisé le temps nécessaire à tes trois domaines prioritaires.','<b>3. Les autres domaines de ta vie.</b> Une fois tes priorités organisées, complète ton planning avec les autres domaines de ta vie. Certains domaines peuvent déjà être relativement satisfaisants. Il ne s’agit pas de les négliger, mais de maintenir une certaine constance afin de préserver les progrès accomplis et d’éviter de régresser.','Rappelle-toi : tu n’as pas besoin de travailler intensément sur les huit domaines en même temps. Apprends à répartir ton temps selon tes priorités, tes besoins et les objectifs que tu souhaites atteindre.','Tes plages horaires doivent également tenir compte de tes autres engagements et de ton équilibre personnel. Tu peux ainsi réserver du temps à ta vie spirituelle, à tes formations, à tes projets, à ton développement personnel, à la lecture, aux loisirs et au repos.','CHÂZÔN t’aide à passer de la vision à l’action : en clarifiant tes objectifs, en organisant ton temps et en avançant chaque jour avec intention.'])+
-s('Mode d’emploi de ce fichier',['Les cadres blancs sont à remplir : clique dans la case et écris. Tout s’enregistre automatiquement dans ton compte.','Pour cocher : touche le rond. Les dates se choisissent dans un calendrier et le diagramme de Gantt se colore tout seul.','Les statuts se choisissent dans une liste : À faire, En cours, Terminé ou En retard.','Les couleurs, les pourcentages et les diagrammes se mettent à jour tout seuls.','Pense à utiliser « Sauvegarder » depuis le sommaire pour garder une copie de tes données.'])},
+s('Mode d’emploi de ce fichier',['Les cadres blancs sont à remplir : clique dans la case et écris. Tout s’enregistre automatiquement sur cet appareil.','Pour cocher : touche le rond. Les dates se choisissent dans un calendrier et le diagramme de Gantt se colore tout seul.','Les statuts se choisissent dans une liste : À faire, En cours, Terminé ou En retard.','Les couleurs, les pourcentages et les diagrammes se mettent à jour tout seuls.','Pense à utiliser « Sauvegarder » depuis le sommaire pour garder une copie de tes données.'])},
 ou(){return head('Où j’en suis','Mon bilan avant de repartir')+`<div class="c">${qs('ou',['Comment est-ce que je décrirais ma vie aujourd’hui ?','Comment s’est passée mon année ?','De quoi suis-je fière de l’année qui se termine ?','Quels ont été mes objectifs pour l’année qui se termine ?','Qu’est-ce qui m’empêchait de les atteindre pleinement ?','Quelle leçon cette année m’a-t-elle apprise sur moi et sur la vie ?','Qu’est-ce que je ne veux plus porter dans l’année qui vient ? (habitude, peur, excuse, situation)','Qu’est-ce que je veux garder et cultiver ? (force, relation, routine)'],4)}</div>`},
 lettre(){return head('Ma lettre à moi-même','Pour la relire dans un an')+`<div class="c"><p class="m">Écris à la personne que tu seras dans un an. Dis-lui ce que tu espères, ce que tu t’engages à faire et ce que tu lui souhaites.</p>${f('lt','',16)}</div>`},
 eng(){return head('Mon engagement','Ma promesse envers moi-même')+`<div class="c"><p class="t">Je m’engage à avancer vers la personne que je veux devenir, pas à pas, avec constance et patience. Quand je tomberai, je me relèverai. Quand je douterai, je relirai mon pourquoi. Je me donne le droit d’ajuster, mais jamais celui d’abandonner sans avoir essayé.</p><label class="ql">Moi,</label><input type="text" data-k="eg" value="${e(S.eg||S.name)}"><label class="ql">Fait le</label><input type="date" data-k="egd" value="${e(S.egd)}"><label class="ql">Signature</label><input type="text" data-k="egs" value="${e(S.egs)}"></div>`},
@@ -195,22 +227,50 @@ return head(`${nm} · Bilan du mois`,'Fin de '+MO[mo].toLowerCase(),bk).replace(
 bt(){const q=Math.floor(mo/3);const rows=D.map((x,i)=>{const a=Math.min(1,(cks(i,q*3)+cks(i,q*3+1)+cks(i,q*3+2))/105);return `<div style="margin:8px 0"><div class="lb"><span>${x.split(' (')[0]}</span><span>${Math.round(a*100)}% · note ${+S['w'+i]||0}/10</span></div><div class="pg"><i style="width:${a*100}%"></i></div></div>`}).join('');
 return head('Bilan du trimestre','Trois mois de chemin parcouru')+`<div class="ch">${[0,1,2,3].map(t=>`<button class="${t===q?'on':''}" data-a="mo" data-i="${t*3}">Trimestre ${t+1}</button>`).join('')}</div><div class="c"><h3>Mon accomplissement par domaine</h3><p class="m">Calculé à partir de tes semaines cochées</p>${rows}</div><div class="c">${qs(`bq${q}-`,['Ai-je atteint mes grands objectifs ? Qu’est-ce qui est accompli, qu’est-ce qui reste à faire ?','Qui suis-je devenue en trois mois ? Qu’est-ce qui a changé en moi ?','Qu’est-ce qui a le plus contribué à mon avancée ?','Qu’est-ce que je continue, ce que j’arrête, ce que je commence ?','Quels seront mes grands objectifs pour les trois mois à venir ?','Comment vais-je célébrer ce que j’ai accompli ?'],4)}</div>`}
 };
+const PAL=[['#6f9f86','#d8e8d0'],['#c9a24a','#f3dfa2'],['#d08a6b','#f6d5bd'],['#5f9f97','#cfe9e3'],['#c77f8f','#f5d3da'],['#8b86c4','#dcd9f3'],['#6f9fc8','#d3e5f4'],['#a8b86a','#e8efc8']];
+$('#bn').innerHTML=[['home','Accueil'],['routine','Roue'],['obj','Objectifs'],['hab','Habitudes'],['vision','Vision']].map(x=>`<button data-a="go" data-r="${x[0]}">${x[1]}</button>`).join('');
+function streak(i){const t=new Date(),a=S[`hk${i}-${t.getMonth()}`]||[];let j=t.getDate()-1,n=0;if(!a[j])j--;while(j>=0&&a[j]){n++;j--}return n}
+function dash(){
+const nw=new Date(),m=nw.getMonth(),t=nw.getDate()-1,J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const mv=MO.map((_,k)=>D.reduce((a,_,i)=>a+cks(i,k),0)),mx=Math.max(1,...mv);
+const obs=[];D.forEach((x,i)=>[0,1,2].forEach(k=>{if(S[`o${i}${k}`])obs.push([x.split(' (')[0],S[`o${i}${k}`],+S[`p${i}${k}`]||0])}));
+const hs=[0,1,2,3,4,5,6,7,8,9].filter(i=>S['hb'+i]),best=Math.max(0,...hs.map(streak)),av=Math.round(D.reduce((a,_,i)=>a+dp(i),0)/D.length*100);
+const tx=[S.mot||'CHÂZÔN',...L].map(x=>`<span>${e(x)}</span>`).join('');
+const rows=hs.slice(0,5).map(i=>{const a=S[`hk${i}-${m}`]||[],ds=[];for(let j=Math.max(0,t-6);j<=t;j++)ds.push(`<button class="${a[j]?'on':''}" data-a="hc" data-i="${i}" data-j="${j}" data-mo="${m}" aria-label="Jour ${j+1}"></button>`);return `<div class="hd"><span>${e(S['hb'+i])}</span><div class="dts">${ds.join('')}</div><small>${streak(i)} j. d’affilée</small></div>`}).join('');
+const vis=D.map((x,i)=>{const im=imageValide(S['im'+i])?S['im'+i]:'';const tt=(S['bv'+i]||S['v'+i]||'').slice(0,70);return `<div class="vc" data-a="go" data-r="board" style="background:${im?`url('${im}') center/cover`:`linear-gradient(150deg,${PAL[i][0]},${PAL[i][1]})`}"><small>${e(x.split(' (')[0])}</small><p>${e(tt)||'Ajouter ma vision'}</p></div>`}).join('');
+const wh=`<svg class="rd" viewBox="0 0 300 300">${[2.5,5,7.5,10].map(v=>`<polygon points="${pts(()=>v)}" fill="none" stroke="var(--line)"/>`).join('')}<polygon class="rdp" fill="rgba(214,162,30,.45)" stroke="var(--gold)" stroke-width="2.5" points="${pts(i=>+S['w'+i]||0)}"/>${L.map((l,i)=>{const a=i*Math.PI/4-Math.PI/2;return `<text x="${150+128*Math.cos(a)}" y="${153+128*Math.sin(a)}">${l}</text>`}).join('')}</svg>`;
+return `<section class="hx rv"><p class="m">${nw.getHours()<18?'Bonjour':'Bonsoir'}${S.name?', '+e(S.name):''}</p><h1 class="dt">${J[nw.getDay()]} ${nw.getDate()} ${MO[m].toLowerCase()}</h1><p class="m">${mv[m]} jour${mv[m]>1?'s':''} accompli${mv[m]>1?'s':''} ce mois-ci</p></section>
+<div class="mq" aria-hidden="true"><div>${tx+tx}</div></div>
+<div class="wd rv" data-a="go" data-r="vision"><small>MON MOT DE L’ANNÉE</small><div class="w">${S.mot?e(S.mot):'Choisis ton mot'}</div><p>${S.phr?e(S.phr.slice(0,170)):'Écris ta phrase de vision pour la voir apparaître ici.'}</p></div>
+<div class="kps rv"><div class="kp"><b data-n="${obs.length}">0</b><span>objectifs définis</span></div><div class="kp"><b data-n="${av}">0</b><span>% d’avancement moyen</span></div><div class="kp"><b data-n="${mv[m]}">0</b><span>jours accomplis ce mois</span></div><div class="kp"><b data-n="${best}">0</b><span>jours d’affilée, ta meilleure habitude</span></div></div>
+<div class="c rv"><h3>Mes habitudes</h3>${rows||'<p class="m">Nomme tes habitudes dans « Mon tracker d’habitudes » pour les suivre ici.</p>'}</div>
+<div class="rv"><div class="vh" style="margin-top:18px"><h3 style="font-size:26px">Mon vision board</h3><a data-a="go" data-r="board">Voir tout</a></div><div class="vr">${vis}</div></div>
+<div class="c rv"><div class="vh"><h3>Mes objectifs</h3><a data-a="go" data-r="obj">Voir tout</a></div>${obs.slice(0,6).map(o=>`<div class="gl"><i class="mr" style="--p:${o[2]}"></i><div><b>${e(o[1])}</b><small>${e(o[0])} · ${o[2]}%</small></div></div>`).join('')||'<p class="m">Ajoute tes objectifs pour les suivre ici.</p>'}</div>
+<div class="c rv" data-a="go" data-r="routine" style="cursor:pointer"><h3>Ma roue de vie</h3>${wh}</div>
+<div class="c rv"><h3>Mes jours accomplis</h3><p class="m">Mois par mois, tous domaines confondus</p><div class="bc">${mv.map((v,k)=>`<div class="bc1 ${k===m?'on':''}"><i style="height:${Math.max(3,Math.round(v/mx*100))}%;animation-delay:${k*.06}s"></i><em>${MO[k][0]}</em></div>`).join('')}</div></div>
+<div class="c rv"><h3>Mes domaines</h3>${D.map((x,i)=>`<div class="br"><div class="lb"><span>${e(x.split(' (')[0])}</span><span>${Math.round(dp(i)*100)}%</span></div><div class="tr"><i style="width:${Math.round(dp(i)*100)}%;animation-delay:${i*.07}s"></i></div></div>`).join('')}</div>
+<div class="lt rv" data-a="go" data-r="lettre"><small>DE TOI, À TOI</small><p>${S.lt?e(S.lt.slice(0,260))+(S.lt.length>260?'…':''):'Écris une lettre à la personne que tu seras dans un an.'}</p></div>`}
+P.home=()=>dash()+P.menu().replace('<h2>Sommaire</h2>','<h2 class="rv" style="margin-top:26px">Toutes mes rubriques</h2>');
+function post(r){document.querySelectorAll('#bn button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/1000));el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
 function render(){const r=R.split('-');let h;
 if(/^d\d$/.test(r[0]))h=P.dom(+r[0][1],r[1]);else h=(P[r[0]]||P.home)();
-$('#hi').textContent=S.name?'Bonjour '+S.name:'Bonjour';$('#v').innerHTML=h;if(r[0]==='routine'){cur=Array(8).fill(0);tween()}}
+$('#hi').textContent=r[0]==='home'?'':(S.name?'Bonjour '+S.name:'Bonjour');$('#v').innerHTML=h;post(r[0]);if(r[0]==='routine'){cur=Array(8).fill(0);tween()}}
 function go(r){R=r;try{history.replaceState(null,'','#'+r)}catch(x){}render();scrollTo({top:0})}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
 if(a==='go')go(b.dataset.r);
 else if(a==='mo'){mo=+b.dataset.i;render()}
 else if(a==='ck'){S[b.dataset.k]=S[b.dataset.k]?0:1;sv();b.classList.toggle('on');if(/c\d$/.test(b.dataset.k))render()}
-else if(a==='hc'){const k=`hk${b.dataset.i}-${mo}`;S[k]=S[k]||[];S[k][+b.dataset.j]=S[k][+b.dataset.j]?0:1;sv();render()}
+else if(a==='hc'){const k=`hk${b.dataset.i}-${b.dataset.mo!==undefined?b.dataset.mo:mo}`;S[k]=S[k]||[];S[k][+b.dataset.j]=S[k][+b.dataset.j]?0:1;sv();render()}
 else if(a==='im'){ev.currentTarget;window._im=+b.dataset.i;$('#fm').click()}
 else if(a==='exp'){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='chazon-sauvegarde.json';l.click()}
 else if(a==='imp')$('#fi').click();
 else if(a==='prt')window.print();
 else if(a==='mdp'){$('#fp').reset();$('#pe2').textContent='';$('#md').hidden=false}
 else if(a==='fermer')$('#md').hidden=true;
-else if(a==='dec')deconnecter()});
+else if(a==='out')deconnecter()});
 document.addEventListener('change',ev=>{const t=ev.target;
 if(t.id==='fi'&&t.files[0]){if(t.files[0].size>10*1024*1024){alert('Cette sauvegarde dépasse la taille maximale de 10 Mo.');t.value='';return}const rd=new FileReader();rd.onload=()=>{try{const donnees=JSON.parse(rd.result);if(!sauvegardeValide(donnees))throw new Error('Données invalides');S=donnees;S.name=USER;yr=+S.yr||2027;sv();go('home')}catch(x){alert('Ce fichier n’est pas une sauvegarde CHÂZÔN valide.')}};rd.readAsText(t.files[0])}
 else if(t.id==='fm'&&t.files[0]){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,520/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S['im'+window._im]=c.toDataURL('image/jpeg',.72);sv();render()};im.src=rd.result};rd.readAsDataURL(t.files[0])}
@@ -218,7 +278,7 @@ else if(t.dataset.rr){S[t.dataset.k]=t.value;sv();render()}});
 document.addEventListener('input',ev=>{const t=ev.target,k=t.dataset.k;if(!k)return;S[k]=t.value;sv();if(k==='yr')yr=+t.value||2027;
 if(t.type==='range'){t.previousElementSibling.lastElementChild.textContent=t.value+(t.dataset.u||'');if(t.dataset.w)tween()}});
 render();
-api('/api/moi').then(entrer).catch(()=>{});
+api('/api/moi').then(entrer).catch(x=>ecranConnexion(x.status===401?'':'Serveur injoignable.'));
 </script>
 </body>
 </html>
