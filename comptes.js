@@ -15,10 +15,27 @@ async function preparer(users) {
   try {
     await users.dropIndex('cle_1');
   } catch (e) {
-    if (e.code !== 27 && e.codeName !== 'IndexNotFound') throw e;
+    if (e.code !== 26 && e.code !== 27 && e.codeName !== 'IndexNotFound' && e.codeName !== 'NamespaceNotFound') throw e;
   }
-  await users.createIndex({ cle: 1 }, { unique: true, sparse: true, name: 'cle_unique' });
-  await users.createIndex({ email: 1 }, { unique: true, sparse: true });
+  await creerIndexUniqueSparse(users, 'cle', 'cle_unique');
+  await creerIndexUniqueSparse(users, 'email', 'email_1');
+}
+
+async function creerIndexUniqueSparse(users, champ, nom) {
+  let indexes;
+  try {
+    indexes = await users.listIndexes().toArray();
+  } catch (e) {
+    if (e.code !== 26 && e.codeName !== 'NamespaceNotFound') throw e;
+    indexes = [];
+  }
+  const existant = indexes.find(index =>
+    Object.keys(index.key || {}).length === 1 && index.key[champ] === 1);
+  if (existant) {
+    if (existant.unique === true && existant.sparse === true) return;
+    throw new Error(`L’index « ${existant.name} » sur « ${champ} » doit être unique et sparse.`);
+  }
+  await users.createIndex({ [champ]: 1 }, { unique: true, sparse: true, name: nom });
 }
 
 module.exports = { trouver, preparer };
