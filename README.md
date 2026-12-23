@@ -9,11 +9,12 @@
 5. `npm start`, puis ouvrir http://localhost:3000 (ne plus ouvrir le HTML par double-clic).
 
 ## Créer un compte
-    node creer-compte.js "Marie Eve" "MotProvisoire2027"
+    node creer-compte.js "Marie Eve"
 Remettre le nom et le mot de passe à la personne. Elle peut le changer depuis le Sommaire.
 
 ## Mot de passe oublié
-    node creer-compte.js "Marie Eve" "AutreProvisoire" --reinitialiser
+    node creer-compte.js "Marie Eve" --reinitialiser
+Le script demande le mot de passe sans l'afficher dans le terminal.
 
 ## Créer un compte à la main dans Atlas
 Base `chazon`, collection `utilisateurs`, puis « Insert Document » :

@@ -90,12 +90,18 @@ const etat=t=>{document.getElementById('etat').textContent=t};
 const api=async(url,method='GET',corps)=>{const r=await fetch(url,{method,headers:corps?{'Content-Type':'application/json'}:{},body:corps?JSON.stringify(corps):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.erreur||'Erreur du serveur.'),{status:r.status});return d};
 const sv=()=>{if(!USER)return;modif++;etat('Enregistrement…');clearTimeout(minuterie);minuterie=setTimeout(envoyer,800)};
 async function envoyer(){if(envoi||!USER||modif===sauve)return;envoi=true;const v=modif;
+let reessayer=true;
 try{await api('/api/donnees','PUT',{nom:USER,donnees:S});sauve=v;etat(modif===v?'':'Enregistrement…')}
-catch(x){if(x.status===401){etat('Non enregistré : reconnecte-toi');ecranConnexion('Session expirée, reconnecte-toi.')}else etat('Non enregistré, nouvel essai…')}
-envoi=false;if(modif!==sauve){clearTimeout(minuterie);minuterie=setTimeout(envoyer,3000)}}
+catch(x){if(x.status===401){reessayer=false;etat('Non enregistré : reconnecte-toi');ecranConnexion('Session expirée, reconnecte-toi.')}else if(x.status===413){reessayer=v!==modif;etat(x.message)}else etat('Non enregistré, nouvel essai…')}
+envoi=false;if(modif!==sauve&&reessayer){clearTimeout(minuterie);minuterie=setTimeout(envoyer,3000)}}
 addEventListener('beforeunload',ev=>{if(modif!==sauve){ev.preventDefault();ev.returnValue=''}});
 const $=q=>document.querySelector(q);
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const imageValide=s=>typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
+const sauvegardeValide=d=>d&&typeof d==='object'&&!Array.isArray(d)&&Object.entries(d).every(([k,v])=>{
+const simple=v===null||['string','number','boolean'].includes(typeof v);
+if(/^im[0-7]$/.test(k))return v===''||v===null||imageValide(v);
+return simple||Array.isArray(v)&&v.every(x=>x===null||['string','number','boolean'].includes(typeof x))});
 const D=['Foi','Travail et projets','Finances','Santé','Relations et famille','Vie intérieure et émotionnelle (caractères, personnalité)','Développement personnel (formation et apprentissage)','Détente et loisirs'];
 const L=['Foi','Travail','Finances','Santé','Relations','Intérieur','Développ.','Détente'];
 const MO=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
@@ -109,7 +115,7 @@ function ecranConnexion(msg){const w=$('#w');w.hidden=false;w.classList.remove('
 function entrer(d){const reprise=USER===d.nom&&modif!==sauve;
 if(!reprise){USER=d.nom;S=d.donnees;modif=sauve=0;S.name=d.nom;yr=+S.yr||2027;etat('');
 let ancien;try{ancien=JSON.parse(localStorage.getItem('chz2'))}catch(x){}
-if(ancien&&!Object.keys(d.donnees).some(k=>k!=='name')&&confirm('Des données de planner existent sur cet appareil. Sont-elles à toi ? OK pour les copier dans ton compte.')){S=ancien;S.name=d.nom;yr=+S.yr||2027;sv();try{localStorage.removeItem('chz2')}catch(x){}}}
+if(sauvegardeValide(ancien)&&!Object.keys(d.donnees).some(k=>k!=='name')&&confirm('Des données de planner existent sur cet appareil. Sont-elles à toi ? OK pour les copier dans ton compte.')){S=ancien;S.name=d.nom;yr=+S.yr||2027;sv();try{localStorage.removeItem('chz2')}catch(x){}}}
 else envoyer();
 $('#mp').value='';$('#w').classList.add('out');setTimeout(()=>{if($('#w').classList.contains('out'))$('#w').hidden=true},800);render()}
 $('#cx').onsubmit=async ev=>{ev.preventDefault();$('#go').disabled=true;$('#ce').textContent='';
@@ -178,7 +184,7 @@ ${D.map((x,i)=>`<div class="c"><h3>${x}</h3>${[0,1,2].map(k=>{const b=`${i}${k}`
 return `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:6px"><label class="ql">Objectif ${k+1}</label><input type="text" data-k="o${b}" value="${e(S['o'+b])}" placeholder="Mon objectif prioritaire"><label class="ql">Pourquoi je le veux</label><input type="text" data-k="y${b}" value="${e(S['y'+b])}"><label class="ql">Quelles actions me permettront de le faire ?</label><textarea rows="2" data-k="a${b}">${e(S['a'+b])}</textarea>
 <div class="gd" style="margin-top:8px"><div><label class="m">Début</label><input type="date" data-k="d${b}" data-rr="1" value="${e(s)}"></div><div><label class="m">Fin</label><input type="date" data-k="f${b}" data-rr="1" value="${e(t)}"></div><div><label class="m">Statut</label><select data-k="s${b}" data-rr="1">${ST.map(o=>`<option ${(S['s'+b]||'À faire')===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
 <div class="lb" style="margin-top:8px"><span class="m">Avancement</span><span>${+S['p'+b]||0}%</span></div><input type="range" min="0" max="100" step="5" value="${+S['p'+b]||0}" data-k="p${b}" data-u="%">${g}</div>`}).join('')}</div>`).join('')}`},
-board(){return head('Mon vision board','Ce que je veux voir cette année')+`<p class="m">Touche un cadre pour choisir ton image, puis écris dessous ce que tu veux voir se réaliser.</p><div class="bd" style="margin-top:12px">${D.map((x,i)=>`<div class="c" style="margin:0;padding:10px"><b style="font-size:14px">${x.split(' (')[0]}</b><div class="im" data-a="im" data-i="${i}" style="${S['im'+i]?`background-image:url(${S['im'+i]})`:''}">${S['im'+i]?'':'Ajouter une image'}</div>${f('bv'+i,'',3,'Ce que je veux voir…')}</div>`).join('')}</div><input type="file" id="fm" accept="image/*" hidden>`},
+board(){return head('Mon vision board','Ce que je veux voir cette année')+`<p class="m">Touche un cadre pour choisir ton image, puis écris dessous ce que tu veux voir se réaliser.</p><div class="bd" style="margin-top:12px">${D.map((x,i)=>{const image=imageValide(S['im'+i])?S['im'+i]:'';return `<div class="c" style="margin:0;padding:10px"><b style="font-size:14px">${x.split(' (')[0]}</b><div class="im" data-a="im" data-i="${i}" style="${image?`background-image:url('${image}')`:''}">${image?'':'Ajouter une image'}</div>${f('bv'+i,'',3,'Ce que je veux voir…')}</div>`}).join('')}</div><input type="file" id="fm" accept="image/*" hidden>`},
 hab(){const dn=new Date(yr,mo+1,0).getDate();return head('Mon tracker d’habitudes','Les habitudes saines que je décide de développer')+`<p class="m">Exemples : boire plus d’eau, passer moins d’heures sur mon téléphone, développer plus de gratitude.</p>${chips()}<div class="c sc2">${[...Array(10)].map((_,i)=>{const a=S[`hk${i}-${mo}`]||[],t=a.filter(Boolean).length;return `<div style="margin:8px 0"><input type="text" data-k="hb${i}" value="${e(S['hb'+i])}" placeholder="Mon habitude ${i+1}" style="max-width:340px"><div class="hb" style="grid-template-columns:repeat(${dn},22px)">${[...Array(dn)].map((_,j)=>`<button class="${a[j]?'on':''}" data-a="hc" data-i="${i}" data-j="${j}">${j+1}</button>`).join('')}</div><span class="m">${t} jours · ${Math.round(t/dn*100)}%</span></div>`}).join('')}</div>`},
 dom(i,sub){const nm=D[i].split(' (')[0];
 if(!sub)return head(nm,'Tracker · chronogramme · suivi hebdomadaire · bilans')+`<div class="c row">${ring(dp(i))}<div><h3>Mon avancement</h3><p class="m">Moyenne de mes 3 objectifs</p></div></div><div class="gd">${[0,1,2].map(k=>`<button class="cd" data-a="go" data-r="d${i}-o${k}"><b>Objectif ${k+1}</b><span class="m">${e(S[`o${i}${k}`]||'Tracker et chronogramme')}</span></button>`).join('')}<button class="cd" data-a="go" data-r="d${i}-w"><b>Suivi hebdomadaire</b><span class="m">12 mois, 5 semaines par mois</span></button><button class="cd" data-a="go" data-r="d${i}-b"><b>Bilans mensuels</b><span class="m">Un bilan par mois</span></button></div>`;
@@ -206,7 +212,7 @@ else if(a==='mdp'){$('#fp').reset();$('#pe2').textContent='';$('#md').hidden=fal
 else if(a==='fermer')$('#md').hidden=true;
 else if(a==='dec')deconnecter()});
 document.addEventListener('change',ev=>{const t=ev.target;
-if(t.id==='fi'&&t.files[0]){const rd=new FileReader();rd.onload=()=>{try{S=JSON.parse(rd.result);S.name=USER;yr=+S.yr||2027;sv();go('home')}catch(x){alert('Ce fichier n’est pas une sauvegarde CHÂZÔN.')}};rd.readAsText(t.files[0])}
+if(t.id==='fi'&&t.files[0]){if(t.files[0].size>10*1024*1024){alert('Cette sauvegarde dépasse la taille maximale de 10 Mo.');t.value='';return}const rd=new FileReader();rd.onload=()=>{try{const donnees=JSON.parse(rd.result);if(!sauvegardeValide(donnees))throw new Error('Données invalides');S=donnees;S.name=USER;yr=+S.yr||2027;sv();go('home')}catch(x){alert('Ce fichier n’est pas une sauvegarde CHÂZÔN valide.')}};rd.readAsText(t.files[0])}
 else if(t.id==='fm'&&t.files[0]){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,520/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S['im'+window._im]=c.toDataURL('image/jpeg',.72);sv();render()};im.src=rd.result};rd.readAsDataURL(t.files[0])}
 else if(t.dataset.rr){S[t.dataset.k]=t.value;sv();render()}});
 document.addEventListener('input',ev=>{const t=ev.target,k=t.dataset.k;if(!k)return;S[k]=t.value;sv();if(k==='yr')yr=+t.value||2027;

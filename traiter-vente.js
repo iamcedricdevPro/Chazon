@@ -9,9 +9,11 @@ const { traiterVente } = require('./achats');
   if (!id) return console.log('Usage : node traiter-vente.js sal_xxxxx');
   const client = await new MongoClient(process.env.MONGODB_URI).connect();
   try {
-    const users = client.db('chazon').collection('utilisateurs');
+    const db = client.db('chazon');
+    const users = db.collection('utilisateurs');
+    const ventesTraitees = db.collection('traitementsVentes');
     await preparer(users);
-    console.log(await traiterVente(users, id));
+    console.log(await traiterVente(users, id, ventesTraitees));
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;

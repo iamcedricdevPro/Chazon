@@ -12,7 +12,11 @@ async function trouver(users, nom) {
 
 // Index unique qui tolère les documents saisis à la main, sans "cle"
 async function preparer(users) {
-  await users.dropIndex('cle_1').catch(() => {});
+  try {
+    await users.dropIndex('cle_1');
+  } catch (e) {
+    if (e.code !== 27 && e.codeName !== 'IndexNotFound') throw e;
+  }
   await users.createIndex({ cle: 1 }, { unique: true, sparse: true, name: 'cle_unique' });
   await users.createIndex({ email: 1 }, { unique: true, sparse: true });
 }

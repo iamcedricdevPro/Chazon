@@ -5,7 +5,6 @@ const cle = require('./cle');
 const { trouver } = require('./comptes');
 
 const VARIABLES = ['CHARIOW_API_KEY', 'CHARIOW_PRODUCT_ID', 'BREVO_API_KEY', 'EMAIL_EXPEDITEUR', 'SITE_URL'];
-const enCours = new Set();
 
 function signatureValide(corps, recue, secret) {
   const attendue = Buffer.from('sha256=' + crypto.createHmac('sha256', secret).update(corps).digest('hex'));
@@ -66,15 +65,14 @@ async function creerCompte(users, nomAchat, email, vente) {
   throw new Error(`Impossible de trouver un nom libre pour ${nomAchat}`);
 }
 
-async function traiterVente(users, id) {
-  const manquantes = VARIABLES.filter(v => !process.env[v]);
-  if (manquantes.length) throw new Error(`Variables manquantes : ${manquantes.join(', ')}`);
-
+async function executerVente(users, id) {
   // On ne se fie pas à la notification : la vente est relue chez Chariow
   const vente = await lireVente(id);
-  if (!vente) return 'vente introuvable';
-  if (!['completed', 'settled'].includes(vente.status)) return `vente non payée (${vente.status})`;
-  if (vente.product?.id !== process.env.CHARIOW_PRODUCT_ID) return `autre produit (${vente.product?.id})`;
+  if (!vente) return { resultat: 'vente introuvable', terminee: false };
+  if (!['completed', 'settled'].includes(vente.status))
+    return { resultat: `vente non payée (${vente.status})`, terminee: false };
+  if (vente.product?.id !== process.env.CHARIOW_PRODUCT_ID)
+    return { resultat: `autre produit (${vente.product?.id})`, terminee: false };
 
   const email = String(vente.customer?.email || '').trim().toLowerCase();
   if (!email) throw new Error('E-mail absent : donne à la clé API le droit customers.pii.read');
@@ -87,24 +85,70 @@ async function traiterVente(users, id) {
     const { nom, mdp } = await creerCompte(users, nomAchat, email, id);
     await envoyerEmail(email, nom, mdp);
     await users.updateOne({ email }, { $set: { emailEnvoye: true } });
-    return `compte créé pour ${nom}`;
+    return { resultat: `compte créé pour ${nom}`, terminee: true };
   }
   if (u.emailEnvoye === false) {
     // L'envoi précédent a échoué : nouveau mot de passe et nouvel envoi
     const mdp = motDePasseProvisoire();
     await users.updateOne({ email }, { $set: { motDePasse: await bcrypt.hash(mdp, 12) } });
     await envoyerEmail(email, u.nom, mdp);
-    await users.updateOne({ email }, { $set: { emailEnvoye: true, ventes: [...new Set([...(u.ventes || []), id])] } });
-    return 'e-mail renvoyé';
+    await users.updateOne({ email }, { $set: { emailEnvoye: true }, $addToSet: { ventes: id } });
+    return { resultat: 'e-mail renvoyé', terminee: true };
   }
-  if ((u.ventes || []).includes(id)) return 'déjà traitée';
+  if ((u.ventes || []).includes(id)) return { resultat: 'déjà traitée', terminee: true };
   await envoyerEmail(email, u.nom);
-  await users.updateOne({ email }, { $set: { ventes: [...(u.ventes || []), id] } });
-  return 'compte existant, rappel envoyé';
+  await users.updateOne({ email }, { $addToSet: { ventes: id } });
+  return { resultat: 'compte existant, rappel envoyé', terminee: true };
+}
+
+async function reserverVente(ventesTraitees, id) {
+  const proprietaire = crypto.randomUUID();
+  const maintenant = new Date();
+  try {
+    const reservation = await ventesTraitees.findOneAndUpdate(
+      { _id: id, terminee: { $ne: true },
+        $or: [{ verrouJusqua: { $exists: false } }, { verrouJusqua: { $lte: maintenant } }] },
+      { $set: { proprietaire, verrouJusqua: new Date(maintenant.getTime() + 5 * 60e3) } },
+      { upsert: true, returnDocument: 'after' }
+    );
+    if (reservation && reservation.proprietaire === proprietaire) return { proprietaire };
+  } catch (e) {
+    if (e.code !== 11000) throw e;
+  }
+  const existante = await ventesTraitees.findOne({ _id: id });
+  return { resultat: existante?.terminee ? 'déjà traitée' : 'traitement en cours' };
+}
+
+async function traiterVente(users, id, ventesTraitees) {
+  if (typeof id !== 'string' || !id.trim()) throw new Error('Identifiant de vente invalide.');
+  if (!ventesTraitees) throw new Error('Collection de suivi des ventes non configurée.');
+  const manquantes = VARIABLES.filter(v => !process.env[v]);
+  if (manquantes.length) throw new Error(`Variables manquantes : ${manquantes.join(', ')}`);
+  const reservation = await reserverVente(ventesTraitees, id);
+  if (reservation.resultat) return reservation.resultat;
+
+  let terminee = false;
+  try {
+    const resultat = await executerVente(users, id);
+    terminee = resultat.terminee;
+    return resultat.resultat;
+  } finally {
+    const filtre = { _id: id, proprietaire: reservation.proprietaire };
+    if (terminee) {
+      const maj = await ventesTraitees.updateOne(filtre, {
+        $set: { terminee: true }, $unset: { proprietaire: '', verrouJusqua: '' }
+      });
+      if (maj.matchedCount !== 1) throw new Error(`Verrou perdu pour la vente ${id}`);
+    } else {
+      await ventesTraitees.updateOne(filtre, {
+        $set: { verrouJusqua: new Date() }, $unset: { proprietaire: '' }
+      });
+    }
+  }
 }
 
 // Route appelée par le Pulse Chariow
-const recevoirPulse = users => async (req, res) => {
+const recevoirPulse = (users, ventesTraitees) => async (req, res) => {
   const secret = process.env.CHARIOW_PULSE_SECRET;
   if (!secret) return res.status(503).send('Pulse non configuré');
   if (!Buffer.isBuffer(req.body) || !signatureValide(req.body, req.get('x-chariow-signature'), secret))
@@ -115,18 +159,15 @@ const recevoirPulse = users => async (req, res) => {
     if (p.event !== 'successful.sale') return res.send('ignoré');
     id = p.sale?.id;
   } catch { return res.status(400).send('Corps invalide'); }
-  if (!id) return res.status(400).send('Vente absente');
-  if (enCours.has(id)) return res.status(409).send('Traitement en cours');
-  enCours.add(id);
+  if (typeof id !== 'string' || !id.trim()) return res.status(400).send('Vente absente');
   try {
-    const resultat = await traiterVente(users, id);
+    const resultat = await traiterVente(users, id, ventesTraitees);
+    if (resultat === 'traitement en cours') return res.status(409).send(resultat);
     console.log(`Vente ${id} : ${resultat}`);
     res.send('ok');
   } catch (e) {
     console.error(`Vente ${id} : ${e.message}`);
     res.status(500).send('Échec'); // Chariow pourra réessayer
-  } finally {
-    enCours.delete(id);
   }
 };
 

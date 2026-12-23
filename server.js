@@ -10,13 +10,13 @@ const cle = require('./cle');
 const { trouver, preparer } = require('./comptes');
 const { recevoirPulse } = require('./achats');
 
-function creerApp(users, secret) {
+function creerApp(users, secret, ventesTraitees) {
   const app = express();
   const prod = process.env.NODE_ENV === 'production';
   if (prod) app.set('trust proxy', 1);
   // Avant express.json : la signature porte sur le corps brut
-  app.post('/webhooks/chariow', express.raw({ type: '*/*', limit: '200kb' }), recevoirPulse(users));
-  app.use(express.json({ limit: '5mb' }), cookieParser());
+  app.post('/webhooks/chariow', express.raw({ type: '*/*', limit: '200kb' }), recevoirPulse(users, ventesTraitees));
+  app.use(express.json({ limit: '10mb' }), cookieParser());
   app.use(express.static(path.join(__dirname, 'public')));
 
   const options = { httpOnly: true, sameSite: 'strict', secure: prod };
@@ -88,7 +88,11 @@ function creerApp(users, secret) {
 
   app.use((err, req, res, next) => {
     console.error(err.message);
-    res.status(err.status || 500).json({ erreur: 'Erreur du serveur.' });
+    const status = err.status || 500;
+    const erreur = status === 413
+      ? 'Données trop volumineuses. Supprime une image ou exporte une sauvegarde avant de réessayer.'
+      : 'Erreur du serveur.';
+    res.status(status).json({ erreur });
   });
   return app;
 }
@@ -98,9 +102,11 @@ async function demarrer() {
   if (!MONGODB_URI || !JWT_SECRET || JWT_SECRET.length < 32)
     throw new Error('Remplis MONGODB_URI et JWT_SECRET (32 caractères minimum) dans le fichier .env');
   const client = await new MongoClient(MONGODB_URI).connect();
-  const users = client.db('chazon').collection('utilisateurs');
+  const db = client.db('chazon');
+  const users = db.collection('utilisateurs');
+  const ventesTraitees = db.collection('traitementsVentes');
   await preparer(users);
-  creerApp(users, JWT_SECRET).listen(PORT, () => console.log(`CHÂZÔN : http://localhost:${PORT}`));
+  creerApp(users, JWT_SECRET, ventesTraitees).listen(PORT, () => console.log(`CHÂZÔN : http://localhost:${PORT}`));
 }
 
 module.exports = creerApp;
